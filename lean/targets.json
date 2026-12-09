@@ -24,6 +24,30 @@
           "value": "在特征零代数闭域上的每个有限维不可约 Onsager 模中，四族基元素在每个指标处的作用各自给出特征空间分解。"
         }
       },
+      "review": {
+        "boundary_cases": "At k = 0 the A and B families give the generators and the psi families start at index 1. One-dimensional modules and zero actions are included.",
+        "correspondence": {
+          "conclusion": "The four individual actions in (62) each have eigenspaces over F whose supremum is the full module, at every natural index.",
+          "correspondence": "The injective map (27) identifies the algebra with the Lie span of its two generator matrices. Transport identifies the modules, their invariant spaces and the relevant actions. Lemma 4.1 then identifies every matrix value used in the target.",
+          "definitions": "Definition 3.1 and (4)–(5) present the algebra. Equations (11)–(14) give the recursive family definitions, and (27) and Lemma 4.1 give the four Laurent matrix values used by Lean.",
+          "hypotheses": "Sections 2 and 9 fix the field and the nonzero finite-dimensional vector space convention. Section 11 specifies an irreducible Onsager module. Lean expresses these conditions for the Laurent image.",
+          "reviewer": "site-review-p1xAE4z8sLe93oytere5IvJBb3VtBqqBf3Kpu3C2Nig",
+          "scope": "The proposition answers Problem 11.1 for all four families in (62). Problem 11.2(i)–(iv) separately asks for explicit common eigenbases and Problem 11.3 for their transition matrices.",
+          "source_statement": "Lee, arXiv:2611.28581v1, §11, Problem 11.1, p. 25, asks which elements of (62), p. 24, are diagonalizable on V. The frozen README fixes the all-elements answer."
+        },
+        "dependencies": "The correspondence uses Roan’s injectivity as cited in (27) and Lee’s Lemma 4.1. The target uses Mathlib’s Laurent polynomials, commutator Lie algebra, Lie module actions and eigenspaces.",
+        "domains": "The scalar field is arbitrary under the stated hypotheses. V ranges over nonzero finite-dimensional irreducible modules over the generated Laurent matrix algebra.",
+        "evidence": {
+          "audit_sha256": "545a2f5b4db2617f2850ce28629e881889b26750b685467b7c61a9ec7eddf6b0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1b6780f9a3792f782ea7068d263fb36f7c6016a1d352d544f6b4ea9db34a0954"
+        },
+        "nonvacuity": "Lemma 4.1 gives all four witnesses in the generated Lie span, and their matrix values determine them uniquely. The one-dimensional zero-action module satisfies the hypotheses.",
+        "preparer": "site-publication-415ada95e612e452355e533a2a7ea9a0bd7e3c91",
+        "reviewer": "site-review-p1xAE4z8sLe93oytere5IvJBb3VtBqqBf3Kpu3C2Nig",
+        "source_sha256": "bcce5b2556f87779f18892755d1d28443973128cbf67d17fd57ae4752ea02ef2",
+        "target_digest": "9228b7e8db0f9bd53800b994be07fccef5adcf929b2a2948425a181fa00b1c2a"
+      },
       "source": {
         "authors": [
           "Jae-Ho Lee"
@@ -34,7 +58,7 @@
         "revision": "415ada95e612e452355e533a2a7ea9a0bd7e3c91",
         "sha256": "bcce5b2556f87779f18892755d1d28443973128cbf67d17fd57ae4752ea02ef2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9228b7e8db0f9bd53800b994be07fccef5adcf929b2a2948425a181fa00b1c2a"
     }
   }
