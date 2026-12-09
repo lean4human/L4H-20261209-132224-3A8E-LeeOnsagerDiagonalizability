@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Characteristic zero makes 2 invertible also at index zero, where both psi matrices still use a factor of one half.",
+      "clause": "ground-field",
+      "conclusion": "The four actions have spanning eigenspaces over the same field F used in the Lie module structure.",
+      "definitions": "The scalar type F supplies the Laurent coefficients, the vector space scalars and the eigenvalues.",
+      "dependencies": "Lee, Sections 2 and 9, fixes the field conditions. Mathlib supplies CharZero and IsAlgClosed.",
+      "hypotheses": "Section 2 fixes characteristic zero and Section 9 adds algebraic closure for the remainder of the paper.",
+      "nonvacuity": "The complex numbers satisfy the field conditions and admit a one-dimensional zero-action module.",
+      "quantifiers": "The outer universal binder ranges over every field F with characteristic zero and algebraic closure before choosing V or k.",
+      "scope_and_credit": "Lee fixes these hypotheses for Problem 11.1. The TrureTuring theorem uses the same field class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one is included. Nontrivial makes the bottom and top invariant subspaces distinct.",
+      "clause": "irreducible-module",
+      "conclusion": "LieModule.toEnd gives the linear endomorphism action on the same V whose eigenspaces are required to span.",
+      "definitions": "LieSubmodule consists of the invariant F-subspaces. IsSimpleOrder makes each such subspace bottom or top in a nontrivial lattice.",
+      "dependencies": "Lee’s Section 2 and Lemma 9.2 use a nonzero finite-dimensional space. Section 11 fixes an irreducible Onsager module.",
+      "hypotheses": "Module.Finite expresses finite dimension over F. Nontrivial expresses nonzero V, and the Lie module instances give the compatible linear action.",
+      "nonvacuity": "The line V = F with the zero Lie action is irreducible because its only linear subspaces are zero and the line.",
+      "quantifiers": "After F is chosen, the statement ranges over every V with the listed additive, linear and Lie module structures.",
+      "scope_and_credit": "The theorem uses the entire class of modules from Lee’s question via the Laurent realization from equation (27).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Laurent monomials t and its inverse are available in the coefficient ring for every admissible F and require no chosen evaluation point.",
+      "clause": "onsager-presentation",
+      "conclusion": "The map is an isomorphism onto that span. Transport across it preserves the module actions and their invariant subspaces.",
+      "definitions": "The commutator Lie bracket on Laurent matrices restricts to the F-Lie span of the two image matrices for A and B in (27).",
+      "dependencies": "The presentation is in Definition 3.1 and (4)–(5), p. 3. Lee cites Roan, Proposition 1, for the injection in (27), p. 9.",
+      "hypotheses": "Lee cites Roan’s injective Lie homomorphism for the algebra defined by the two Dolan–Grady relations.",
+      "nonvacuity": "The matrices for A and B lie in the generated Lie span by construction and have nonzero upper right entries.",
+      "quantifiers": "For every F the target fixes the generated F-Lie subalgebra before quantifying over its modules.",
+      "scope_and_credit": "Roan supplies injectivity as cited by Lee. Lee computes the four image families in Lemma 4.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0, w is one. The A and B families start at their generators and the two psi families start at index 1.",
+      "clause": "index-and-factor",
+      "conclusion": "At each k this factor gives the common normalization in all four Laurent formulas of Lemma 4.1.",
+      "definitions": "H is the constant Laurent polynomial one half, z is (t + t inverse)/2, and w is the kth power of −(1+z)/2.",
+      "dependencies": "Section 2 fixes the convention for natural numbers, (62) gives the indices and Lemma 4.1 gives the common factor.",
+      "hypotheses": "Characteristic zero makes the inverse of 2 available and the common factor uses only a natural power.",
+      "nonvacuity": "The index set includes zero on every admissible module, so the first element in each family is covered.",
+      "quantifiers": "The natural index k ranges over all nonnegative integers for each admissible field and module.",
+      "scope_and_credit": "Lee’s four formulas use A_k and B_k and the two psi elements at index k+1, exactly as the target does.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the coefficient w equals one and the prescribed matrix is the image of A_0 = A.",
+      "clause": "a-family",
+      "conclusion": "The matrix equality fixes a as the element representing A_k, and the first eigenspace condition checks its action.",
+      "definitions": "The recurrence uses the bracket of psi_{k+1} with A. Equation (28) gives A_k as w times the image of A.",
+      "dependencies": "Lee’s Lemma 3.3 gives the recurrence in (12) and Lemma 4.1 gives the closed form in (28).",
+      "hypotheses": "The equation is taken in Laurent matrices over F with the commutator Lie algebra of (27).",
+      "nonvacuity": "Equation (28) identifies the prescribed matrix as an actual Onsager element’s image in the generated Lie span.",
+      "quantifiers": "For every F, V and k the joint existential includes the image a of the specified A_k.",
+      "scope_and_credit": "Lee identifies the family and its image. The fixed TrureTuring declaration covers each A_k action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the coefficient w equals one and the prescribed matrix is the image of B_0 = B.",
+      "clause": "b-family",
+      "conclusion": "The matrix equality fixes b as the element representing B_k, and the second eigenspace condition checks its action.",
+      "definitions": "The recurrence uses the bracket of B with psi_{k+1} in that order. Equation (29) gives B_k as w times the matrix for B.",
+      "dependencies": "Lee’s Lemma 3.3 fixes the bracket order in (13) and Lemma 4.1 gives the closed form in (29).",
+      "hypotheses": "The upper right entry in the generator is t and the lower left entry is its inverse, both in the same Laurent ring.",
+      "nonvacuity": "Equation (29) exhibits the matrix as the image of B_k, supplying a witness in the generated span at each index.",
+      "quantifiers": "For every F, V and k the joint existential includes the image b of the specified B_k.",
+      "scope_and_credit": "Lee identifies the B_k formula for the same two generators. The fixed TrureTuring declaration covers every B_k action.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the overall factor is H and the matrix represents psi_1 from the recurrence with A_0 and B_0.",
+      "clause": "psi-family",
+      "conclusion": "Equation (30) fixes the exact matrix for psi_{k+1}. The third eigenspace equality checks its action.",
+      "definitions": "The coefficient is w/2. The diagonal entries are (t−u)/2 above and (u−t)/2 below, with off-diagonals 1+t and 1+u.",
+      "dependencies": "The minus-quarter bracket comes from Lee’s (11). The matrix and its coefficient are given in (30).",
+      "hypotheses": "Characteristic zero supports the half and quarter in the recurrence and the matrices lie in the ambient Laurent algebra of (27).",
+      "nonvacuity": "Lemma 4.1 identifies this matrix with the image of the actual recursive element, yielding a witness independently of the module.",
+      "quantifiers": "For every k the witness psi represents psi_{k+1}, using the same k as the other three families.",
+      "scope_and_credit": "Lee defines the untilded family and computes its images. The fixed TrureTuring declaration proves diagonalizability of its actions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the witness represents the image of A_0 + B_0 − psi_1 and has the outer factor H.",
+      "clause": "tilde-psi-family",
+      "conclusion": "The matrix equality fixes the fourth witness as Lee’s tilde element, and the fourth eigenspace equality checks its action.",
+      "definitions": "The matrix has the same coefficient and off-diagonals as psi, with upper left (u−t)/2 and lower right (t−u)/2.",
+      "dependencies": "Lee’s Definition 3.5 and (14) define the family. The fourth formula in Lemma 4.1 follows (30).",
+      "hypotheses": "Definition 3.5 takes the difference A_k + B_k minus psi_{k+1} in the same Onsager algebra.",
+      "nonvacuity": "The fourth matrix lies in the Lie span because Lemma 4.1 identifies it as the image of the element in (14).",
+      "quantifiers": "For every k the fourth witness is the tilde-family element with index k+1.",
+      "scope_and_credit": "Lee defines the tilde family and computes its image. The fixed TrureTuring declaration covers its action in the fourth conjunction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The conjunction includes all four first elements when k = 0. A zero action has the whole module as its eigenspace for zero.",
+      "clause": "individual-diagonalizability",
+      "conclusion": "Each operator is diagonalizable individually. The four equalities to top express their eigenspaces spanning all of V.",
+      "definitions": "The action ρ sends each Lie element to its F-linear endomorphism. The supremum of its eigenspaces is their linear span.",
+      "dependencies": "Lee’s Section 2 defines diagonalizability by spanning eigenspaces, and Section 11 specifies the actions to test in (62) and Problem 11.1.",
+      "hypotheses": "The action is evaluated on the given finite-dimensional irreducible module at the unique witnesses specified by the four Laurent matrix equalities.",
+      "nonvacuity": "The matrix values determine the witnesses uniquely by the subalgebra subtype inclusion. A one-dimensional zero-action module is admissible.",
+      "quantifiers": "For each admissible F, V and k, each of the four supremums ranges over all eigenvalues μ in F.",
+      "scope_and_credit": "Lee asks which single operators are diagonalizable. TrureTuring’s fixed declaration proves the all-elements answer.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1b6780f9a3792f782ea7068d263fb36f7c6016a1d352d544f6b4ea9db34a0954",
+  "repository": "lean4human/L4H-20261209-132224-3A8E-LeeOnsagerDiagonalizability",
+  "reviewer_operation": "site-review-p1xAE4z8sLe93oytere5IvJBb3VtBqqBf3Kpu3C2Nig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The nine clauses cover the scalar and module hypotheses, the Dolan–Grady algebra and its Laurent image, the natural index, all four recursions and matrix identities, and all four individual spanning conclusions. Equation (27) identifies the presented algebra with the generated matrix Lie algebra. Lemma 4.1 fixes the witness values and the module actions agree under that identification. Section 11 states each explicit common-eigenbasis and transition-matrix question separately.",
+  "source_digest": "bcce5b2556f87779f18892755d1d28443973128cbf67d17fd57ae4752ea02ef2",
+  "target_id": "proposition"
+}
